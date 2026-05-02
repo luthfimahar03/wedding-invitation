@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Alex & Diana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a86c;
+            --gold-light: #e8d5b0;
+            --cream: #faf8f5;
+            --dark: #2c2c2c;
+            --rose: #d4a5a5;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Cover Section */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920') center/cover;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, var(--cream), transparent);
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .invitation-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            letter-spacing: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .couple-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.8s;
+        }
+
+        .and {
+            font-style: italic;
+            font-weight: 400;
+            display: block;
+            font-size: 0.5em;
+            margin: 0.5rem 0;
+        }
+
+        .wedding-date {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            letter-spacing: 6px;
+            font-size: 1rem;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.1s;
+        }
+
+        .open-invitation {
+            margin-top: 3rem;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.4s;
+        }
+
+        .open-invitation:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+            opacity: 0;
+        }
+
+        .main-content.show {
+            display: block;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-weight: 300;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 3rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 3rem;
+        }
+
+        /* Love Story */
+        .love-story {
+            background: white;
+        }
+
+        .story-item {
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .story-year {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.5;
+        }
+
+        .story-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Event Details */
+        .event-details {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1920') center/cover fixed;
+            color: white;
+        }
+
+        .event-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .event-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .event-info {
+            font-weight: 300;
+            line-height: 2;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .event-info strong {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        /* Countdown */
+        .countdown-section {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #888;
+            margin-top: 0.5rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* RSVP */
+        .rsvp {
+            background: white;
+        }
+
+        .rsvp-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            background: var(--cream);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: var(--gold);
+            border: none;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #b8975a;
+        }
+
+        .rsvp-success {
+            display: none;
+            padding: 2rem;
+            background: var(--cream);
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-date {
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .footer-quote {
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .footer-attempt {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .invitation-text {
+                letter-spacing: 4px;
+                font-size: 0.75rem;
+            }
+
+            .countdown-number {
+                font-size: 2.5rem;
+            }
+
+            .event-card {
+                padding: 2rem;
+            }
+
+            .story-item {
+                margin-bottom: 3rem;
+            }
+        }
+
+        /* Audio Button */
+        .audio-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover -->
+    <div class="cover" id="cover">
+        <div class="cover-content">
+            <p class="invitation-text">THE WEDDING OF</p>
+            <h1 class="couple-names">
+                Alex
+                <span class="and">&</span>
+                Diana
+            </h1>
+            <p class="wedding-date">12 • 12 • 2026</p>
+            <button class="open-invitation" onclick="openInvitation()">BUKA UNDANGAN</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+
+        <!-- Love Story -->
+        <section class="love-story">
+            <h2 class="section-title fade-in">Kisah Cinta Kami</h2>
+            <p class="section-subtitle fade-in">OUR LOVE STORY</p>
+            <div class="divider fade-in"></div>
+
+            <div class="story-item fade-in">
+                <p class="story-year">2022</p>
+                <p class="story-text">Pertemuan pertama kami di sebuah coffee shop kecil di Jakarta. Senyum pertama yang saling diberikan, memulai segalanya.</p>
+            </div>
+
+            <div class="story-item fade-in">
+                <p class="story-year">2023</p>
+                <p class="story-text">Hubungan yang tumbuh perlahan, penuh tawa dan cerita. Setiap momen bersama terasa begitu berarti.</p>
+            </div>
+
+            <div class="story-item fade-in">
+                <p class="story-year">2024</p>
+                <p class="story-text">Pertunangan yang indah, di tepi pantai saat matahari terbenam. Satu langkah lebih dekat menuju forever.</p>
+            </div>
+        </section>
+
+        <!-- Countdown -->
+        <section class="countdown-section">
+            <h2 class="section-title fade-in">Menuju Hari Bahagia</h2>
+            <div class="divider fade-in"></div>
+            <div class="countdown-container fade-in">
+                <div class="countdown-item">
+                    <p class="countdown-number" id="days">00</p>
+                    <p class="countdown-label">HARI</p>
+                </div>
+                <div class="countdown-item">
+                    <p class="countdown-number" id="hours">00</p>
+                    <p class="countdown-label">JAM</p>
+                </div>
+                <div class="countdown-item">
+                    <p class="countdown-number" id="minutes">00</p>
+                    <p class="countdown-label">MENIT</p>
+                </div>
+                <div class="countdown-item">
+                    <p class="countdown-number" id="seconds">00</p>
+                    <p class="countdown-label">DETIK</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section class="event-details">
+            <h2 class="section-title fade-in" style="color: white;">Detail Acara</h2>
+            <p class="section-subtitle fade-in">EVENT DETAILS</p>
+            <div class="divider fade-in"></div>
+
+            <div class="event-card fade-in">
+                <p class="event-icon">&#128141;</p>
+                <h3 class="event-title">Akad Nikah</h3>
+                <p class="event-info">
+                    <strong>Minggu, 12 Desember 2026</strong><br>
+                    Pukul 08:00 - 10:00 WIB<br><br>
+                    Masjid Al-Masykar<br>
+                   Jl. HR Rasuna Said, Jakarta Selatan
+                </p>
+            </div>
+
+            <br><br>
+
+            <div class="event-card fade-in">
+                <p class="event-icon">&#127874;</p>
+                <h3 class="event-title">Resepsi Pernikahan</h3>
+                <p class="event-info">
+                    <strong>Minggu, 12 Desember 2026</strong><br>
+                    Pukul 11:00 - 15:00 WIB<br><br>
+                    Gedung Pertemuan Indah<br>
+                    Jl. Sudirman, Jakarta Pusat
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery">
+            <h2 class="section-title fade-in">Galeri</h2>
+            <p class="section-subtitle fade-in">GALLERY</p>
+            <div class="divider fade-in"></div>
+
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Gallery 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600" alt="Gallery 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600" alt="Gallery 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600" alt="Gallery 4">
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <section class="rsvp">
+            <h2 class="section-title fade-in">Konfirmasi Kehadiran</h2>
+            <p class="section-subtitle fade-in">RSVP</p>
+            <div class="divider fade-in"></div>
+
+            <form class="rsvp-form fade-in" id="rsvpForm">
+                <div class="form-group">
+                    <label>NAMA LENGKAP</label>
+                    <input type="text" name="name" required placeholder="Masukkan nama Anda">
+                </div>
+                <div class="form-group">
+                    <label>JUMLAH TAMU</label>
+                    <select name="guests" required>
+                        <option value="">Pilih jumlah tamu</option>
+                        <option value="1">1 Orang</option>
+                        <option value="2">2 Orang</option>
+                        <option value="3">3 Orang</option>
+                        <option value="4">4 Orang</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>KONFIRMASI</label>
+                    <select name="attendance" required>
+                        <option value="">Pilih konfirmasi</option>
+                        <option value="hadir">Hadir</option>
+                        <option value="tidak-hadir">Tidak Hadir</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>PESAN UNTUK MEMPELAI</label>
+                    <input type="text" name="message" placeholder="Tulis pesan special...">
+                </div>
+                <button type="submit" class="submit-btn">KIRIM KONFIRMASI</button>
+            </form>
+            <p class="rsvp-success" id="rsvpSuccess">Terima kasih! Konfirmasi Anda telah diterima.</p>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p class="footer-names">Alex & Diana</p>
+            <p class="footer-date">12 . 12 . 2026</p>
+            <p class="footer-quote">"Dan di antara tanda-tanda kekuasaan-Nya ialahDia menciptakan untukmu pasangan dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu mawaddah dan rahmah."</p>
+            <p class="footer-attempt">- QS. Ar-Rum : 21 -</p>
+        </footer>
+    </div>
+
+    <!-- Audio Button -->
+    <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">&#9835;</button>
+
+    <!-- Audio -->
+    <audio id="weddingAudio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Open Invitation
+        function openInvitation() {
+            document.getElementById('cover').style.display = 'none';
+            document.getElementById('mainContent').classList.add('show');
+            initScrollAnimations();
+            startCountdown();
+            document.getElementById('weddingAudio').play();
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            const weddingDate = new Date('December 12, 2026 08:00:00').getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeElements.forEach(el => observer.observe(el));
+        }
+
+        // Audio Toggle
+        function toggleAudio() {
+            const audio = document.getElementById('weddingAudio');
+            const btn = document.getElementById('audioBtn');
+
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = '&#9835;';
+            } else {
+                audio.pause();
+                btn.innerHTML = '&#9834;';
+            }
+        }
+
+        // RSVP Form
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            console.log('RSVP Data:', data);
+
+            this.style.display = 'none';
+            document.getElementById('rsvpSuccess').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
